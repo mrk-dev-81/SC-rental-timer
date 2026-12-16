@@ -39,7 +39,6 @@
     position: relative;
   }
 
-  /* Scan lines overlay */
   body::before {
     content: '';
     position: fixed;
@@ -55,7 +54,6 @@
     z-index: 0;
   }
 
-  /* Star field */
   body::after {
     content: '';
     position: fixed;
@@ -83,7 +81,6 @@
     padding: 0 0 100px 0;
   }
 
-  /* HEADER */
   .header {
     padding: 24px 20px 16px;
     border-bottom: 1px solid var(--border-subtle);
@@ -155,8 +152,8 @@
     border: 1px solid var(--border-subtle);
     color: var(--accent-cyan);
     border-radius: 4px;
-    padding: 4px 8px;
-    font-size: 13px;
+    padding: 5px 9px;
+    font-size: 14px;
     cursor: pointer;
     transition: all 0.2s;
   }
@@ -223,7 +220,6 @@
     margin-top: 2px;
   }
 
-  /* NOTIFICATION PERMISSION BANNER */
   .notif-banner {
     margin: 12px 16px 0;
     padding: 10px 14px;
@@ -256,7 +252,6 @@
     flex-shrink: 0;
   }
 
-  /* SECTION TITLE */
   .section-title {
     padding: 20px 16px 10px;
     font-family: 'Orbitron', monospace;
@@ -277,7 +272,6 @@
     background: linear-gradient(90deg, var(--border-subtle), transparent);
   }
 
-  /* TIMER CARDS */
   .timers-list {
     padding: 0 16px;
     display: flex;
@@ -354,8 +348,8 @@
   }
 
   .icon-btn {
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
     background: rgba(255,255,255,0.04);
     border: 1px solid var(--border-subtle);
     border-radius: 3px;
@@ -363,7 +357,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--text-secondary);
     transition: all 0.15s;
   }
@@ -418,7 +412,6 @@
     color: var(--text-secondary);
   }
 
-  /* Progress bar */
   .timer-progress {
     height: 2px;
     background: rgba(255,255,255,0.05);
@@ -450,10 +443,9 @@
     color: var(--accent-gold);
     cursor: pointer;
     text-decoration: underline;
-    opacity: 0.85;
+    opacity: 0.9;
   }
 
-  /* EMPTY STATE */
   .empty-state {
     text-align: center;
     padding: 48px 20px;
@@ -480,7 +472,6 @@
     line-height: 1.5;
   }
 
-  /* FAB - ADD BUTTON */
   .fab {
     position: fixed;
     bottom: 28px;
@@ -509,13 +500,6 @@
     overflow: hidden;
   }
 
-  .fab-inner::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(0,212,255,0.08), transparent);
-  }
-
   .fab:hover .fab-inner {
     box-shadow: 0 0 50px rgba(0, 212, 255, 0.3), inset 0 0 30px rgba(0, 212, 255, 0.08);
     border-color: rgba(0, 212, 255, 0.8);
@@ -535,11 +519,8 @@
     letter-spacing: 0.2em;
     color: var(--accent-cyan);
     text-transform: uppercase;
-    position: relative;
-    z-index: 1;
   }
 
-  /* MODAL */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -572,15 +553,6 @@
     transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     position: relative;
     overflow: hidden;
-  }
-
-  .modal::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
-    opacity: 0.6;
   }
 
   .modal-backdrop.open .modal {
@@ -642,7 +614,6 @@
 
   .field-input::placeholder { color: var(--text-muted); }
 
-  /* Type selector */
   .type-selector {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
@@ -675,7 +646,6 @@
     box-shadow: 0 0 12px rgba(0,212,255,0.1);
   }
 
-  /* Duration selector */
   .duration-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -735,7 +705,6 @@
     background: rgba(245,166,35,0.08);
   }
 
-  /* Submit button */
   .submit-btn {
     width: 100%;
     padding: 14px;
@@ -752,29 +721,12 @@
     text-transform: uppercase;
     transition: all 0.2s;
     box-shadow: 0 0 20px rgba(0,212,255,0.1);
-    position: relative;
-    overflow: hidden;
   }
-
-  .submit-btn::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(0,212,255,0.1), transparent);
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-
-  .submit-btn:hover {
-    box-shadow: 0 0 40px rgba(0,212,255,0.25);
-  }
-  .submit-btn:hover::before { opacity: 1; }
 
   .submit-btn:active {
     transform: scale(0.98);
   }
 
-  /* Toast */
   .toast {
     position: fixed;
     top: 20px;
@@ -796,7 +748,6 @@
 
   .toast.show { transform: translateX(-50%) translateY(0); }
 
-  /* Responsive tweaks */
   @media (max-width: 380px) {
     .timer-display { font-size: 22px; }
     .logo-text { font-size: 11px; }
@@ -828,7 +779,7 @@
         </div>
       </div>
       <div class="header-right">
-        <button class="sound-btn" id="sound-btn" onclick="toggleSound()" title="Tester / Couper le bip MobiGlas">🔊</button>
+        <button type="button" class="sound-btn" id="sound-btn" title="Tester / Couper le son">🔊</button>
         <div class="status-indicator">
           <div class="status-dot"></div>
           <span>ONLINE</span>
@@ -851,7 +802,7 @@
     </div>
   </header>
 
-  <div class="notif-banner" id="notif-banner" onclick="requestNotifPermission()">
+  <div class="notif-banner" id="notif-banner">
     <div class="notif-banner-icon">🔔</div>
     <div class="notif-banner-text">Activer les notifications système (ou utilisez 📅 sur chaque timer)</div>
     <div class="notif-banner-btn">ACTIVER</div>
@@ -868,85 +819,71 @@
   </div>
 </div>
 
-<!-- FAB -->
-<button class="fab" onclick="openModal()">
+<button type="button" class="fab" id="fab-btn">
   <div class="fab-inner">
     <span class="fab-plus">+</span>
     <span class="fab-label">Nouveau Timer</span>
   </div>
 </button>
 
-<!-- MODAL -->
-<div class="modal-backdrop" id="modal-backdrop" onclick="handleBackdropClick(event)">
+<div class="modal-backdrop" id="modal-backdrop">
   <div class="modal" id="modal">
     <div class="modal-handle"></div>
     <div class="modal-title">⬡ Configurer un Timer</div>
 
-    <!-- Label -->
     <div class="field-group">
       <label class="field-label">Nom / étiquette</label>
-      <input class="field-input" id="inp-label" type="text" placeholder="ex: CRU-L1 Ouratite x4, RAFT…" maxlength="40">
+      <div id="label-input-mount"></div>
     </div>
 
-    <!-- Type -->
     <div class="field-group">
       <label class="field-label">Type</label>
       <div class="type-selector">
-        <div class="type-btn selected" data-type="RAFFINAGE" onclick="selectType(this)">
+        <div class="type-btn selected" data-type="RAFFINAGE">
           <span class="type-btn-icon">⚙️</span>
           <span class="type-btn-text">Raffinage</span>
         </div>
-        <div class="type-btn" data-type="LOCATION" onclick="selectType(this)">
+        <div class="type-btn" data-type="LOCATION">
           <span class="type-btn-icon">🚀</span>
           <span class="type-btn-text">Location</span>
         </div>
-        <div class="type-btn" data-type="AUTRE" onclick="selectType(this)">
+        <div class="type-btn" data-type="AUTRE">
           <span class="type-btn-icon">⏱</span>
           <span class="type-btn-text">Autre</span>
         </div>
       </div>
     </div>
 
-    <!-- Duration -->
     <div class="field-group">
       <label class="field-label">Durée</label>
       <div class="duration-grid">
-        <div class="dur-btn selected" data-hours="24" onclick="selectDur(this)">1 JOUR</div>
-        <div class="dur-btn" data-hours="72" onclick="selectDur(this)">3 JOURS</div>
-        <div class="dur-btn" data-hours="168" onclick="selectDur(this)">7 JOURS</div>
-        <div class="dur-btn" data-hours="720" onclick="selectDur(this)">30 JOURS</div>
+        <div class="dur-btn selected" data-hours="24">1 JOUR</div>
+        <div class="dur-btn" data-hours="72">3 JOURS</div>
+        <div class="dur-btn" data-hours="168">7 JOURS</div>
+        <div class="dur-btn" data-hours="720">30 JOURS</div>
       </div>
-      <div class="custom-dur-row">
-        <div style="position:relative">
-          <input class="field-input" id="inp-hours" type="number" placeholder="Heures" min="0" max="999">
-        </div>
-        <div style="position:relative">
-          <input class="field-input" id="inp-minutes" type="number" placeholder="Minutes" min="0" max="59">
-        </div>
-      </div>
+      <div class="custom-dur-row" id="custom-dur-mount"></div>
     </div>
 
-    <!-- Notifications -->
     <div class="field-group">
       <label class="field-label">Rappel anticipé (+ alerte à 00:00)</label>
       <div class="notif-chips" id="notif-chips">
-        <div class="notif-chip" data-minutes="60" onclick="toggleChip(this)">1h</div>
-        <div class="notif-chip active" data-minutes="120" onclick="toggleChip(this)">2h</div>
-        <div class="notif-chip" data-minutes="240" onclick="toggleChip(this)">4h</div>
-        <div class="notif-chip" data-minutes="480" onclick="toggleChip(this)">8h</div>
-        <div class="notif-chip" data-minutes="1440" onclick="toggleChip(this)">24h</div>
-        <div class="notif-chip" data-minutes="30" onclick="toggleChip(this)">30min</div>
-        <div class="notif-chip" data-minutes="10" onclick="toggleChip(this)">10min</div>
+        <div class="notif-chip" data-minutes="60">1h</div>
+        <div class="notif-chip active" data-minutes="120">2h</div>
+        <div class="notif-chip" data-minutes="240">4h</div>
+        <div class="notif-chip" data-minutes="480">8h</div>
+        <div class="notif-chip" data-minutes="1440">24h</div>
+        <div class="notif-chip" data-minutes="30">30min</div>
+        <div class="notif-chip" data-minutes="10">10min</div>
       </div>
     </div>
 
-    <button class="submit-btn" onclick="startTimer()">
+    <button type="button" class="submit-btn" id="submit-timer-btn">
       ◈ DÉMARRER LE TIMER
     </button>
   </div>
 </div>
 
-<!-- Toast -->
 <div class="toast" id="toast"></div>
 
 <script>
@@ -961,6 +898,51 @@
   let soundEnabled = localStorage.getItem('sc_sound') !== 'false';
   let audioCtx = null;
 
+  // ─── MOUNT INPUTS DYNAMICALLY ────────────────────────────
+  function mountInputs() {
+    const labelMount = document.getElementById('label-input-mount');
+    const inpLabel = document.createElement('input');
+    inpLabel.className = 'field-input';
+    inpLabel.id = 'inp-label';
+    inpLabel.type = 'text';
+    inpLabel.placeholder = 'ex: Dinyx CRU-L1, Prospector, RAFT…';
+    inpLabel.maxLength = 40;
+    labelMount.appendChild(inpLabel);
+
+    const durMount = document.getElementById('custom-dur-mount');
+    const wrapH = document.createElement('div');
+    const inpH = document.createElement('input');
+    inpH.className = 'field-input';
+    inpH.id = 'inp-hours';
+    inpH.type = 'number';
+    inpH.placeholder = 'Heures';
+    inpH.min = 0;
+    inpH.max = 999;
+    wrapH.appendChild(inpH);
+
+    const wrapM = document.createElement('div');
+    const inpM = document.createElement('input');
+    inpM.className = 'field-input';
+    inpM.id = 'inp-minutes';
+    inpM.type = 'number';
+    inpM.placeholder = 'Minutes';
+    inpM.min = 0;
+    inpM.max = 59;
+    wrapM.appendChild(inpM);
+
+    durMount.appendChild(wrapH);
+    durMount.appendChild(wrapM);
+
+    [inpH, inpM].forEach(el => {
+      el.addEventListener('input', () => {
+        document.querySelectorAll('.dur-btn').forEach(b => b.classList.remove('selected'));
+        const h = parseInt(inpH.value) || 0;
+        const m = parseInt(inpM.value) || 0;
+        selectedHours = h + m / 60;
+      });
+    });
+  }
+
   // ─── INLINE SERVICE WORKER ───────────────────────────────
   function registerInlineSW() {
     if (!('serviceWorker' in navigator)) return;
@@ -971,7 +953,7 @@
         e.notification.close();
         e.waitUntil(
           self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(clients => {
-            if (clients.length > 0) return clients.focus();
+            if (clients.length > 0) return clients[0].focus();
             return self.clients.openWindow('./');
           })
         );
@@ -986,7 +968,7 @@
     } catch (e) {}
   }
 
-  // ─── AUDIO MOBIGLAS (WEB AUDIO API) ───────────────────────
+  // ─── AUDIO MOBIGLAS ──────────────────────────────────────
   function unlockAudio() {
     if (!audioCtx) {
       const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -1003,7 +985,7 @@
     if (!audioCtx) return;
 
     const now = audioCtx.currentTime;
-    const freqs = isFinal ? [880, 1174.66, 1567.98] : [880, 1174.66];
+    const freqs = isFinal ? [880, 1174, 1567] : [784, 1046];
 
     freqs.forEach((freq, idx) => {
       const osc = audioCtx.createOscillator();
@@ -1041,8 +1023,51 @@
     btn.classList.toggle('muted', !soundEnabled);
   }
 
+  // ─── EVENT LISTENERS ─────────────────────────────────────
+  function bindEvents() {
+    document.getElementById('sound-btn').addEventListener('click', toggleSound);
+    document.getElementById('notif-banner').addEventListener('click', requestNotifPermission);
+    document.getElementById('fab-btn').addEventListener('click', openModal);
+    document.getElementById('submit-timer-btn').addEventListener('click', startTimer);
+
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('modal-backdrop')) closeModal();
+    });
+
+    document.querySelectorAll('.type-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedType = btn.dataset.type;
+      });
+    });
+
+    document.querySelectorAll('.dur-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.dur-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedHours = parseInt(btn.dataset.hours);
+        document.getElementById('inp-hours').value = '';
+        document.getElementById('inp-minutes').value = '';
+      });
+    });
+
+    document.querySelectorAll('.notif-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const min = parseInt(chip.dataset.minutes);
+        if (chip.classList.toggle('active')) {
+          selectedNotifMinutes.add(min);
+        } else {
+          selectedNotifMinutes.delete(min);
+        }
+      });
+    });
+  }
+
   // ─── INIT ─────────────────────────────────────────────────
-  window.addEventListener('load', () => {
+  document.addEventListener('DOMContentLoaded', () => {
+    mountInputs();
+    bindEvents();
     registerInlineSW();
     updateSoundBtn();
     updateNotifBanner();
@@ -1084,7 +1109,7 @@
       showToast('NOTIFICATIONS ACTIVÉES');
       rescheduleAllNotifs();
     } else {
-      showToast('Bloquées par le navigateur → utilisez 📅');
+      showToast('Bloquées → utilisez 📅 sur le timer');
     }
   }
 
@@ -1092,50 +1117,14 @@
   function openModal() {
     unlockAudio();
     document.getElementById('modal-backdrop').classList.add('open');
-    document.getElementById('inp-label').focus();
+    setTimeout(() => {
+      const inp = document.getElementById('inp-label');
+      if (inp) inp.focus();
+    }, 100);
   }
 
   function closeModal() {
     document.getElementById('modal-backdrop').classList.remove('open');
-  }
-
-  function handleBackdropClick(e) {
-    if (e.target === document.getElementById('modal-backdrop')) closeModal();
-  }
-
-  // ─── TYPE ─────────────────────────────────────────────────
-  function selectType(el) {
-    document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('selected'));
-    el.classList.add('selected');
-    selectedType = el.dataset.type;
-  }
-
-  // ─── DURATION ─────────────────────────────────────────────
-  function selectDur(el) {
-    document.querySelectorAll('.dur-btn').forEach(b => b.classList.remove('selected'));
-    el.classList.add('selected');
-    selectedHours = parseInt(el.dataset.hours);
-    document.getElementById('inp-hours').value = '';
-    document.getElementById('inp-minutes').value = '';
-  }
-
-  ['inp-hours', 'inp-minutes'].forEach(id => {
-    document.getElementById(id).addEventListener('input', () => {
-      document.querySelectorAll('.dur-btn').forEach(b => b.classList.remove('selected'));
-      const h = parseInt(document.getElementById('inp-hours').value) || 0;
-      const m = parseInt(document.getElementById('inp-minutes').value) || 0;
-      selectedHours = h + m / 60;
-    });
-  });
-
-  // ─── NOTIF CHIPS ──────────────────────────────────────────
-  function toggleChip(el) {
-    const min = parseInt(el.dataset.minutes);
-    if (el.classList.toggle('active')) {
-      selectedNotifMinutes.add(min);
-    } else {
-      selectedNotifMinutes.delete(min);
-    }
   }
 
   // ─── START TIMER ──────────────────────────────────────────
@@ -1167,7 +1156,6 @@
     playMobiGlasBeep(false);
     showToast(`TIMER DÉMARRÉ — ${label}`);
 
-    // Reset form
     document.getElementById('inp-label').value = '';
     document.getElementById('inp-hours').value = '';
     document.getElementById('inp-minutes').value = '';
@@ -1192,20 +1180,10 @@
 
     const toICSDate = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
 
-    let alarms = `BEGIN:VALARM
-TRIGGER:PT0M
-ACTION:DISPLAY
-DESCRIPTION:SC ${timer.type} TERMINÉ : ${timer.label}
-END:VALARM
-`;
+    let alarms = `BEGIN:VALARM\r\nTRIGGER:PT0M\r\nACTION:DISPLAY\r\nDESCRIPTION:SC ${timer.type} TERMINÉ : ${timer.label}\r\nEND:VALARM\r\n`;
 
     (timer.notifMinutes || []).forEach(min => {
-      alarms += `BEGIN:VALARM
-TRIGGER:-PT${min}M
-ACTION:DISPLAY
-DESCRIPTION:SC ${timer.label} dans ${formatMinutes(min)}
-END:VALARM
-`;
+      alarms += `BEGIN:VALARM\r\nTRIGGER:-PT${min}M\r\nACTION:DISPLAY\r\nDESCRIPTION:SC ${timer.label} dans ${formatMinutes(min)}\r\nEND:VALARM\r\n`;
     });
 
     const icsContent = [
@@ -1222,8 +1200,7 @@ END:VALARM
       alarms.trim(),
       'END:VEVENT',
       'END:VCALENDAR'
-    ].join('
-');
+    ].join('\r\n');
 
     const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -1246,7 +1223,6 @@ END:VALARM
     showToast('TIMER SUPPRIMÉ');
   }
 
-  // ─── SAVE ─────────────────────────────────────────────────
   function saveTimers() {
     localStorage.setItem('sc_timers', JSON.stringify(timers));
   }
@@ -1309,8 +1285,8 @@ END:VALARM
             <div class="timer-label">${escHtml(timer.label)}</div>
           </div>
           <div class="timer-actions">
-            ${!isExpired ? `<div class="icon-btn cal" onclick="exportCalendarAlarm('${timer.id}')" title="Ajouter une alarme au calendrier mobile">📅</div>` : ''}
-            <div class="icon-btn delete" onclick="deleteTimer('${timer.id}')" title="Supprimer">✕</div>
+            ${!isExpired ? `<div class="icon-btn cal" data-cal="${timer.id}" title="Alarme agenda">📅</div>` : ''}
+            <div class="icon-btn delete" data-del="${timer.id}" title="Supprimer">✕</div>
           </div>
         </div>
         <div class="timer-row2">
@@ -1324,13 +1300,21 @@ END:VALARM
         </div>
         <div class="timer-notif-info">
           <span>${notifStr}</span>
-          ${!isExpired ? `<span class="cal-link-hint" onclick="exportCalendarAlarm('${timer.id}')">+ Alarme mobile</span>` : ''}
+          ${!isExpired ? `<span class="cal-link-hint" data-cal="${timer.id}">+ Alarme mobile</span>` : ''}
         </div>
         <div class="timer-progress">
           <div class="timer-progress-fill" id="prog-${timer.id}" style="width:${progress}%"></div>
         </div>
       </div>
     `;
+
+    div.querySelectorAll('[data-cal]').forEach(el => {
+      el.addEventListener('click', () => exportCalendarAlarm(timer.id));
+    });
+    div.querySelectorAll('[data-del]').forEach(el => {
+      el.addEventListener('click', () => deleteTimer(timer.id));
+    });
+
     return div;
   }
 
@@ -1383,7 +1367,6 @@ END:VALARM
     if (changed) saveTimers();
   }
 
-  // ─── HELPERS ──────────────────────────────────────────────
   function remaining(timer) {
     return Math.max(0, (timer.startedAt + timer.durationMs) - Date.now());
   }
@@ -1417,7 +1400,6 @@ END:VALARM
     clearNotifs(timer.id);
     const ids = [];
 
-    // 1. Rappels anticipés
     (timer.notifMinutes || []).forEach(minutesBefore => {
       const fireAt = timer.startedAt + timer.durationMs - minutesBefore * 60 * 1000;
       const delay = fireAt - Date.now();
@@ -1426,7 +1408,6 @@ END:VALARM
       }
     });
 
-    // 2. Notification exacte à 00:00:00
     const endDelay = (timer.startedAt + timer.durationMs) - Date.now();
     if (endDelay > 0 && endDelay < 2147483647) {
       ids.push(setTimeout(() => {
@@ -1485,7 +1466,6 @@ END:VALARM
     }
   }
 
-  // ─── TOAST ────────────────────────────────────────────────
   let toastTimeout;
   function showToast(msg) {
     const t = document.getElementById('toast');
